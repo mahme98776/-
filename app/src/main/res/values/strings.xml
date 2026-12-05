@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">رتّل</string>
+    <string name="prayer_widget_label">مواقيت الصلاة • رتّل</string>
+    <string name="prayer_widget_description">يعرض وقت الصلاة القادمة والوقت المتبقي لها حسب موقعك الجغرافي التلقائي</string>
+    <string name="prayer_widget_default_location">رتّل • جاري التحديد</string>
+    <string name="prayer_widget_next_prayer_label">الصلاة القادمة</string>
+    <string name="prayer_widget_remaining_label">الوقت المتبقي</string>
+    <string name="prayer_widget_refresh_cd">تحديث الموقع ومواقيت الصلاة</string>
+    <string name="prayer_widget_footer_default">اضغط لعرض كل المواقيت</string>
+    <string name="prayer_widget_default_next_prayer">الفجر • 4:30 ص</string>
+    <string name="prayer_widget_default_countdown">بعد — دقيقة</string>
+    <string name="adhkar_widget_label">أذكار وتسبيح • رتّل</string>
+    <string name="adhkar_widget_description">أذكار متجددة مع سبحة تسبيح فورية على الشاشة الرئيسية</string>
+    <string name="adhkar_widget_title">أذكار رتّل</string>
+    <string name="adhkar_widget_next">التالي ↻</string>
+    <string name="adhkar_widget_default_text">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ</string>
+    <string name="adhkar_widget_default_count">المجموع: 0</string>
+    <string name="adhkar_widget_tasbih_btn">تسبيح +1</string>
+</resources>

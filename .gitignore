@@ -1,0 +1,37 @@
+# Gradle & Kotlin
+*.iml
+.gradle/
+.kotlin/
+**/build/
+/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+
+# Local environment & secrets
+local.properties
+/local.properties
+.env
+.env.*
+!.env.example
+
+# Keystores & build outputs (debug.keystore.base64 remains tracked for CI)
+*.keystore
+*.jks
+!debug.keystore.base64
+.build-outputs/
+*.apk
+*.aab
+*.ap_
+
+# IDE & OS
+.idea/
+!.idea/codeStyles/
+.DS_Store
+Thumbs.db
+*.hprof
+*-debug.log
+
+# AI Studio internal workspace & unbundled user attachment staging
+.aistudio/
+public/

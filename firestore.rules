@@ -1,0 +1,227 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidUserSettingsProfile(data, userId) {
+      return data.userId == userId &&
+             data.displayName is string && data.displayName.size() <= 100 &&
+             data.themeId in ['light', 'dark', 'sepia', 'night', 'kids'] &&
+             data.fontFamilyId in ['amiri_quran', 'amiri', 'scheherazade', 'cairo'] &&
+             data.quranFontSizeSp is int && data.quranFontSizeSp >= 16 && data.quranFontSizeSp <= 48 &&
+             data.dailyWirdPages is int && data.dailyWirdPages >= 1 && data.dailyWirdPages <= 60 &&
+             data.onboardingCompleted is bool &&
+             (!('customBgHex' in data) || (data.customBgHex is string && data.customBgHex.size() <= 12)) &&
+             (!('customTextHex' in data) || (data.customTextHex is string && data.customTextHex.size() <= 12)) &&
+             (!('uiFontSizeSp' in data) || (data.uiFontSizeSp is int && data.uiFontSizeSp >= 12 && data.uiFontSizeSp <= 24)) &&
+             (!('lineSpacingLevel' in data) || (data.lineSpacingLevel is int && data.lineSpacingLevel >= 1 && data.lineSpacingLevel <= 3)) &&
+             (!('tajweedColorsEnabled' in data) || data.tajweedColorsEnabled is bool) &&
+             (!('mushafMirrorMode' in data) || data.mushafMirrorMode is bool) &&
+             (!('khatmaPlanDays' in data) || (data.khatmaPlanDays is int && data.khatmaPlanDays >= 7 && data.khatmaPlanDays <= 365)) &&
+             (!('kidsPin' in data) || (data.kidsPin is string && data.kidsPin.size() >= 4 && data.kidsPin.size() <= 8)) &&
+             (!('ramadanModeAuto' in data) || data.ramadanModeAuto is bool) &&
+             (!('smartNightMode' in data) || data.smartNightMode is bool) &&
+             (!('notificationsEnabled' in data) || data.notificationsEnabled is bool);
+    }
+
+    function isValidReadingProgress(data, userId) {
+      return data.userId == userId &&
+             data.lastSurahNumber is int && data.lastSurahNumber >= 1 && data.lastSurahNumber <= 114 &&
+             data.lastAyahNumber is int && data.lastAyahNumber >= 1 && data.lastAyahNumber <= 286 &&
+             data.lastPageNumber is int && data.lastPageNumber >= 1 && data.lastPageNumber <= 604 &&
+             data.totalPagesRead is int && data.totalPagesRead >= 0 &&
+             data.currentStreak is int && data.currentStreak >= 0 &&
+             (!('pagesReadToday' in data) || (data.pagesReadToday is int && data.pagesReadToday >= 0 && data.pagesReadToday <= 604)) &&
+             (!('ayatReadToday' in data) || (data.ayatReadToday is int && data.ayatReadToday >= 0 && data.ayatReadToday <= 6236)) &&
+             (!('readingMinutesToday' in data) || (data.readingMinutesToday is int && data.readingMinutesToday >= 0 && data.readingMinutesToday <= 1440)) &&
+             (!('completedKhatmas' in data) || (data.completedKhatmas is int && data.completedKhatmas >= 0)) &&
+             (!('longestStreak' in data) || (data.longestStreak is int && data.longestStreak >= 0)) &&
+             (!('activeDays' in data) || (data.activeDays is int && data.activeDays >= 0)) &&
+             (!('lastActiveDate' in data) || (data.lastActiveDate is string && data.lastActiveDate.size() <= 20)) &&
+             (!('weeklyPages' in data) || (data.weeklyPages is list && data.weeklyPages.size() <= 7 && (data.weeklyPages.size() == 0 || data.weeklyPages[0] is int))) &&
+             (!('memorizedSurahs' in data) || (data.memorizedSurahs is list && data.memorizedSurahs.size() <= 114 && (data.memorizedSurahs.size() == 0 || data.memorizedSurahs[0] is int))) &&
+             (!('unlockedAchievements' in data) || (data.unlockedAchievements is list && data.unlockedAchievements.size() <= 20 && (data.unlockedAchievements.size() == 0 || data.unlockedAchievements[0] is string))) &&
+             (!('kidsStars' in data) || (data.kidsStars is int && data.kidsStars >= 0));
+    }
+
+    function isValidAyahBookmark(data, userId) {
+      return data.userId == userId &&
+             data.surahNumber is int && data.surahNumber >= 1 && data.surahNumber <= 114 &&
+             data.ayahNumber is int && data.ayahNumber >= 1 && data.ayahNumber <= 286 &&
+             data.pageNumber is int && data.pageNumber >= 1 && data.pageNumber <= 604 &&
+             data.surahName is string && data.surahName.size() >= 1 && data.surahName.size() <= 60 &&
+             data.ayahTextPreview is string && data.ayahTextPreview.size() >= 1 && data.ayahTextPreview.size() <= 500 &&
+             data.folderName is string && data.folderName.size() >= 1 && data.folderName.size() <= 40;
+    }
+
+    function isValidJournalEntry(data, userId) {
+      return data.userId == userId &&
+             data.surahNumber is int && data.surahNumber >= 1 && data.surahNumber <= 114 &&
+             data.ayahNumber is int && data.ayahNumber >= 1 && data.ayahNumber <= 286 &&
+             data.surahName is string && data.surahName.size() >= 1 && data.surahName.size() <= 60 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.reflection is string && data.reflection.size() >= 1 && data.reflection.size() <= 4000 &&
+             (!('tag' in data) || (data.tag is string && data.tag.size() <= 40));
+    }
+
+    function isValidFamilyKhatma(data) {
+      return data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 100 &&
+             data.inviteCode is string && data.inviteCode.size() >= 4 && data.inviteCode.size() <= 16 &&
+             data.memberUids is list && data.memberUids.size() >= 1 && data.memberUids.size() <= 20 &&
+             data.memberUids[0] is string &&
+             data.completedJuz is list && data.completedJuz.size() <= 30 &&
+             (data.completedJuz.size() == 0 || data.completedJuz[0] is int);
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'themeId', 'fontFamilyId', 'quranFontSizeSp', 'dailyWirdPages', 'onboardingCompleted', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'themeId', 'customBgHex', 'customTextHex', 'fontFamilyId', 'quranFontSizeSp', 'uiFontSizeSp', 'lineSpacingLevel', 'tajweedColorsEnabled', 'mushafMirrorMode', 'dailyWirdPages', 'khatmaPlanDays', 'onboardingCompleted', 'kidsPin', 'ramadanModeAuto', 'smartNightMode', 'notificationsEnabled', 'createdAt', 'updatedAt']) &&
+                       isValidTimestamp(incoming().createdAt) &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       isValidUserSettingsProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       isValidUserSettingsProfile(incoming(), userId) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'themeId', 'customBgHex', 'customTextHex', 'fontFamilyId', 'quranFontSizeSp', 'uiFontSizeSp', 'lineSpacingLevel', 'tajweedColorsEnabled', 'mushafMirrorMode', 'dailyWirdPages', 'khatmaPlanDays', 'onboardingCompleted', 'kidsPin', 'ramadanModeAuto', 'smartNightMode', 'notificationsEnabled', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /progress/{progressId} {
+        allow get: if isOwner(userId) && isValidId(progressId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(progressId) &&
+                         incoming().keys().hasAll(['userId', 'lastSurahNumber', 'lastAyahNumber', 'lastPageNumber', 'totalPagesRead', 'currentStreak', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'lastSurahNumber', 'lastAyahNumber', 'lastPageNumber', 'pagesReadToday', 'ayatReadToday', 'readingMinutesToday', 'totalPagesRead', 'completedKhatmas', 'currentStreak', 'longestStreak', 'activeDays', 'lastActiveDate', 'weeklyPages', 'memorizedSurahs', 'unlockedAchievements', 'kidsStars', 'createdAt', 'updatedAt']) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         isValidReadingProgress(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(progressId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         isValidReadingProgress(incoming(), userId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['lastSurahNumber', 'lastAyahNumber', 'lastPageNumber', 'pagesReadToday', 'ayatReadToday', 'readingMinutesToday', 'totalPagesRead', 'completedKhatmas', 'currentStreak', 'longestStreak', 'activeDays', 'lastActiveDate', 'weeklyPages', 'memorizedSurahs', 'unlockedAchievements', 'kidsStars', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(progressId);
+      }
+
+      match /bookmarks/{bookmarkId} {
+        allow get: if isOwner(userId) && isValidId(bookmarkId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(bookmarkId) &&
+                         incoming().keys().hasAll(['userId', 'surahNumber', 'ayahNumber', 'pageNumber', 'surahName', 'ayahTextPreview', 'folderName', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'surahNumber', 'ayahNumber', 'pageNumber', 'surahName', 'ayahTextPreview', 'folderName', 'createdAt', 'updatedAt']) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         isValidAyahBookmark(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(bookmarkId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         isValidAyahBookmark(incoming(), userId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['folderName', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(bookmarkId);
+      }
+
+      match /journal/{entryId} {
+        allow get: if isOwner(userId) && isValidId(entryId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(entryId) &&
+                         incoming().keys().hasAll(['userId', 'surahNumber', 'ayahNumber', 'surahName', 'title', 'reflection', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'surahNumber', 'ayahNumber', 'surahName', 'title', 'reflection', 'tag', 'createdAt', 'updatedAt']) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         isValidJournalEntry(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(entryId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidTimestamp(incoming().updatedAt) &&
+                         isValidJournalEntry(incoming(), userId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'reflection', 'tag', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(entryId);
+      }
+    }
+
+    match /family_khatmas/{khatmaId} {
+      allow get: if isSignedIn() && isValidId(khatmaId) && request.auth.uid in existing().memberUids;
+      allow list: if isSignedIn() && request.auth.uid in existing().memberUids;
+
+      allow create: if isSignedIn() &&
+                       isValidId(khatmaId) &&
+                       incoming().ownerId == request.auth.uid &&
+                       request.auth.uid in incoming().memberUids &&
+                       incoming().keys().hasAll(['ownerId', 'title', 'inviteCode', 'memberUids', 'completedJuz', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['ownerId', 'title', 'inviteCode', 'memberUids', 'completedJuz', 'createdAt', 'updatedAt']) &&
+                       isValidTimestamp(incoming().createdAt) &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       isValidFamilyKhatma(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(khatmaId) &&
+                       request.auth.uid in existing().memberUids &&
+                       incoming().ownerId == existing().ownerId &&
+                       incoming().inviteCode == existing().inviteCode &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       isValidFamilyKhatma(incoming()) &&
+                       (
+                         (request.auth.uid == existing().ownerId &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'memberUids', 'completedJuz', 'updatedAt'])) ||
+                         (request.auth.uid in existing().memberUids &&
+                          incoming().diff(existing()).affectedKeys().hasOnly(['completedJuz', 'updatedAt']))
+                       );
+
+      allow delete: if isSignedIn() && isValidId(khatmaId) && request.auth.uid == existing().ownerId;
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "entities": {
+    "UserSettingsProfile": {
+      "title": "UserSettingsProfile",
+      "description": "User reading preferences, themes, fonts, and daily khatma goals",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "themeId": { "type": "string", "enum": ["light", "dark", "sepia", "night", "kids"] },
+        "customBgHex": { "type": "string" },
+        "customTextHex": { "type": "string" },
+        "fontFamilyId": { "type": "string", "enum": ["amiri", "amiri_quran", "scheherazade", "cairo"] },
+        "quranFontSizeSp": { "type": "integer" },
+        "uiFontSizeSp": { "type": "integer" },
+        "lineSpacingLevel": { "type": "integer" },
+        "tajweedColorsEnabled": { "type": "boolean" },
+        "mushafMirrorMode": { "type": "boolean" },
+        "dailyWirdPages": { "type": "integer" },
+        "khatmaPlanDays": { "type": "integer" },
+        "onboardingCompleted": { "type": "boolean" },
+        "kidsPin": { "type": "string" },
+        "ramadanModeAuto": { "type": "boolean" },
+        "smartNightMode": { "type": "boolean" },
+        "notificationsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "themeId", "fontFamilyId", "quranFontSizeSp", "dailyWirdPages", "onboardingCompleted", "createdAt", "updatedAt"]
+    },
+    "ReadingProgress": {
+      "title": "ReadingProgress",
+      "description": "User reading position, daily stats, streak, and unlocked achievements",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "lastSurahNumber": { "type": "integer" },
+        "lastAyahNumber": { "type": "integer" },
+        "lastPageNumber": { "type": "integer" },
+        "pagesReadToday": { "type": "integer" },
+        "ayatReadToday": { "type": "integer" },
+        "readingMinutesToday": { "type": "integer" },
+        "totalPagesRead": { "type": "integer" },
+        "completedKhatmas": { "type": "integer" },
+        "currentStreak": { "type": "integer" },
+        "longestStreak": { "type": "integer" },
+        "activeDays": { "type": "integer" },
+        "lastActiveDate": { "type": "string" },
+        "weeklyPages": { "type": "array" },
+        "memorizedSurahs": { "type": "array" },
+        "unlockedAchievements": { "type": "array" },
+        "kidsStars": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "lastSurahNumber", "lastAyahNumber", "lastPageNumber", "totalPagesRead", "currentStreak", "createdAt", "updatedAt"]
+    },
+    "AyahBookmark": {
+      "title": "AyahBookmark",
+      "description": "Bookmarked Quranic verse organized in folders",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "surahNumber": { "type": "integer" },
+        "ayahNumber": { "type": "integer" },
+        "pageNumber": { "type": "integer" },
+        "surahName": { "type": "string" },
+        "ayahTextPreview": { "type": "string" },
+        "folderName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "surahNumber", "ayahNumber", "pageNumber", "surahName", "ayahTextPreview", "folderName", "createdAt", "updatedAt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Personal spiritual reflection linked to a Quranic verse",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "surahNumber": { "type": "integer" },
+        "ayahNumber": { "type": "integer" },
+        "surahName": { "type": "string" },
+        "title": { "type": "string" },
+        "reflection": { "type": "string" },
+        "tag": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "surahNumber", "ayahNumber", "surahName", "title", "reflection", "createdAt", "updatedAt"]
+    },
+    "FamilyKhatma": {
+      "title": "FamilyKhatma",
+      "description": "Collaborative family Quran completion circle",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "title": { "type": "string" },
+        "inviteCode": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "completedJuz": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["ownerId", "title", "inviteCode", "memberUids", "completedJuz", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserSettingsProfile" },
+      "description": "Per-user settings and preferences document"
+    },
+    "/users/{userId}/progress/{progressId}": {
+      "schema": { "$ref": "#/entities/ReadingProgress" },
+      "description": "Per-user reading progress, streak, and achievement summary"
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/AyahBookmark" },
+      "description": "Per-user bookmarked ayahs and favorite folders"
+    },
+    "/users/{userId}/journal/{entryId}": {
+      "schema": { "$ref": "#/entities/JournalEntry" },
+      "description": "Per-user spiritual journal reflections"
+    },
+    "/family_khatmas/{khatmaId}": {
+      "schema": { "$ref": "#/entities/FamilyKhatma" },
+      "description": "Family Khatma collaboration documents scoped by memberUids"
+    }
+  }
+}

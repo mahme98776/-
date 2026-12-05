@@ -1,0 +1,68 @@
+{
+  "1:1": [
+    {"wordIndex": 0, "word": "بِسْمِ", "startMs": 0, "endMs": 620},
+    {"wordIndex": 1, "word": "اللَّهِ", "startMs": 620, "endMs": 1480},
+    {"wordIndex": 2, "word": "الرَّحْمَٰنِ", "startMs": 1480, "endMs": 2600},
+    {"wordIndex": 3, "word": "الرَّحِيمِ", "startMs": 2600, "endMs": 4200}
+  ],
+  "1:2": [
+    {"wordIndex": 0, "word": "الْحَمْدُ", "startMs": 0, "endMs": 880},
+    {"wordIndex": 1, "word": "لِلَّهِ", "startMs": 880, "endMs": 1680},
+    {"wordIndex": 2, "word": "رَبِّ", "startMs": 1680, "endMs": 2350},
+    {"wordIndex": 3, "word": "الْعَالَمِينَ", "startMs": 2350, "endMs": 4100}
+  ],
+  "1:3": [
+    {"wordIndex": 0, "word": "الرَّحْمَٰنِ", "startMs": 0, "endMs": 1150},
+    {"wordIndex": 1, "word": "الرَّحِيمِ", "startMs": 1150, "endMs": 2900}
+  ],
+  "1:4": [
+    {"wordIndex": 0, "word": "مَالِكِ", "startMs": 0, "endMs": 820},
+    {"wordIndex": 1, "word": "يَوْمِ", "startMs": 820, "endMs": 1520},
+    {"wordIndex": 2, "word": "الدِّينِ", "startMs": 1520, "endMs": 3200}
+  ],
+  "1:5": [
+    {"wordIndex": 0, "word": "إِيَّاكَ", "startMs": 0, "endMs": 950},
+    {"wordIndex": 1, "word": "نَعْبُدُ", "startMs": 950, "endMs": 1820},
+    {"wordIndex": 2, "word": "وَإِيَّاكَ", "startMs": 1820, "endMs": 2850},
+    {"wordIndex": 3, "word": "نَسْتَعِينُ", "startMs": 2850, "endMs": 4600}
+  ],
+  "1:6": [
+    {"wordIndex": 0, "word": "اهْدِنَا", "startMs": 0, "endMs": 950},
+    {"wordIndex": 1, "word": "الصِّرَاطَ", "startMs": 950, "endMs": 2020},
+    {"wordIndex": 2, "word": "الْمُسْتَقِيمَ", "startMs": 2020, "endMs": 3950}
+  ],
+  "1:7": [
+    {"wordIndex": 0, "word": "صِرَاطَ", "startMs": 0, "endMs": 860},
+    {"wordIndex": 1, "word": "الَّذِينَ", "startMs": 860, "endMs": 1750},
+    {"wordIndex": 2, "word": "أَنْعَمْتَ", "startMs": 1750, "endMs": 2650},
+    {"wordIndex": 3, "word": "عَلَيْهِمْ", "startMs": 2650, "endMs": 3650},
+    {"wordIndex": 4, "word": "غَيْرِ", "startMs": 3650, "endMs": 4380},
+    {"wordIndex": 5, "word": "الْمَغْضُوبِ", "startMs": 4380, "endMs": 5550},
+    {"wordIndex": 6, "word": "عَلَيْهِمْ", "startMs": 5550, "endMs": 6550},
+    {"wordIndex": 7, "word": "وَلَا", "startMs": 6550, "endMs": 7250},
+    {"wordIndex": 8, "word": "الضَّالِّينَ", "startMs": 7250, "endMs": 10600}
+  ],
+  "112:1": [
+    {"wordIndex": 0, "word": "قُلْ", "startMs": 0, "endMs": 480},
+    {"wordIndex": 1, "word": "هُوَ", "startMs": 480, "endMs": 980},
+    {"wordIndex": 2, "word": "اللَّهُ", "startMs": 980, "endMs": 1780},
+    {"wordIndex": 3, "word": "أَحَدٌ", "startMs": 1780, "endMs": 2700}
+  ],
+  "112:2": [
+    {"wordIndex": 0, "word": "اللَّهُ", "startMs": 0, "endMs": 920},
+    {"wordIndex": 1, "word": "الصَّمَدُ", "startMs": 920, "endMs": 2350}
+  ],
+  "112:3": [
+    {"wordIndex": 0, "word": "لَمْ", "startMs": 0, "endMs": 520},
+    {"wordIndex": 1, "word": "يَلِدْ", "startMs": 520, "endMs": 1220},
+    {"wordIndex": 2, "word": "وَلَمْ", "startMs": 1220, "endMs": 1820},
+    {"wordIndex": 3, "word": "يُولَدْ", "startMs": 1820, "endMs": 2850}
+  ],
+  "112:4": [
+    {"wordIndex": 0, "word": "وَلَمْ", "startMs": 0, "endMs": 560},
+    {"wordIndex": 1, "word": "يَكُن", "startMs": 560, "endMs": 1220},
+    {"wordIndex": 2, "word": "لَّهُ", "startMs": 1220, "endMs": 1780},
+    {"wordIndex": 3, "word": "كُفُوًا", "startMs": 1780, "endMs": 2650},
+    {"wordIndex": 4, "word": "أَحَدٌ", "startMs": 2650, "endMs": 3600}
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "standard": "المعايير المعتمدة لتلوين أحكام التجويد في المصحف الشريف",
+  "riwayah": "حفص عن عاصم",
+  "version": "2.0",
+  "rules": [
+    {
+      "code": "madd_lazim_kalimi",
+      "paletteGroup": "madd",
+      "titleArabic": "المد اللازم الكلمي (مثقل ومخفف)",
+      "harakatCount": "٦ حركات لزومًا",
+      "accreditedDescription": "أن يأتي بعد حرف المد حرف ساكن سكونًا أصليًا مدغمًا (مثقل) مثل: ٱلضَّآلِّينَ، أو غير مدغم (مخفف) مثل: ءَآلْـَٰٔنَ، ويُمد ست حركات.",
+      "exampleArabic": "ٱلضَّآلِّينَ",
+      "sunnyColorHex": "#C62828",
+      "nightColorHex": "#FF7A7A"
+    },
+    {
+      "code": "madd_lazim_harfi",
+      "paletteGroup": "madd",
+      "titleArabic": "المد اللازم الحرفي في فواتح السور",
+      "harakatCount": "٦ حركات لزومًا",
+      "accreditedDescription": "حروف (كم عسل نقص) الواقعة في فواتح بعض السور؛ هجاؤها على ثلاثة أحرف أوسطها حرف مد، وتُمد ست حركات.",
+      "exampleArabic": "الٓمٓ • يسٓ",
+      "sunnyColorHex": "#C62828",
+      "nightColorHex": "#FF7A7A"
+    },
+    {
+      "code": "madd_muttasil",
+      "paletteGroup": "madd",
+      "titleArabic": "المد الواجب المتصل",
+      "harakatCount": "٤ أو ٥ حركات",
+      "accreditedDescription": "أن يتقدّم حرف المد وتليه همزة في الكلمة نفسها، نحو: جَآءَ، وَٱلسَّمَآءِ، ويجب مده ٤ أو ٥ حركات.",
+      "exampleArabic": "جَآءَ • ٱلسَّآئِلَ",
+      "sunnyColorHex": "#C62828",
+      "nightColorHex": "#FF7A7A"
+    },
+    {
+      "code": "madd_munfasil",
+      "paletteGroup": "madd",
+      "titleArabic": "المد الجائز المنفصل",
+      "harakatCount": "٤ أو ٥ حركات",
+      "accreditedDescription": "أن يأتي حرف المد آخر الكلمة والهمزة أول الكلمة التي تليها، نحو: إِنَّآ أَعْطَيْنَٰكَ، ويُمد في التوسط ٤ أو ٥ حركات.",
+      "exampleArabic": "إِنَّآ أَعْطَيْنَٰكَ",
+      "sunnyColorHex": "#C62828",
+      "nightColorHex": "#FF7A7A"
+    },
+    {
+      "code": "madd_silah_kubra",
+      "paletteGroup": "madd",
+      "titleArabic": "مد الصلة الكبرى",
+      "harakatCount": "٤ أو ٥ حركات",
+      "accreditedDescription": "صلة هاء الضمير المفرد المذكر الغائب الواقعة بين متحركين إذا أتى بعدها همزة قطع، مثل: عِندَهُۥٓ إِلَّا.",
+      "exampleArabic": "عِندَهُۥٓ إِلَّا",
+      "sunnyColorHex": "#C62828",
+      "nightColorHex": "#FF7A7A"
+    },
+    {
+      "code": "madd_silah_sughra",
+      "paletteGroup": "madd",
+      "titleArabic": "مد الصلة الصغرى",
+      "harakatCount": "حركتان وصلًا",
+      "accreditedDescription": "صلة هاء الضمير المفرد المذكر الغائب الواقعة بين متحركين بغير همزة بعدها (واوًا أو ياءً صغيرة)، ويُمد حركتين وصلًا.",
+      "exampleArabic": "تَأْخُذُهُۥ • بِهِۦ بَصِيرًا",
+      "sunnyColorHex": "#C62828",
+      "nightColorHex": "#FF7A7A"
+    },
+    {
+      "code": "madd_iwad",
+      "paletteGroup": "madd",
+      "titleArabic": "مد العوض",
+      "harakatCount": "حركتان وقفًا",
+      "accreditedDescription": "إبدال تنوين الفتح ألفًا مدية مقدارها حركتان عند الوقف على غير تاء التأنيث المربوطة، نحو: يُسْرًا، أَفْوَاجًا.",
+      "exampleArabic": "يُسْرًا • أَفْوَاجًۭا • تَوَّابًۢا",
+      "sunnyColorHex": "#C62828",
+      "nightColorHex": "#FF7A7A"
+    },
+    {
+      "code": "madd_arid",
+      "paletteGroup": "madd",
+      "titleArabic": "المد العارض للسكون ومد اللين",
+      "harakatCount": "٢ أو ٤ أو ٦ حركات وقفًا",
+      "accreditedDescription": "أن يأتي بعد حرف المد أو اللين حرف أخير يُوقف عليه بالسكون العارض، نحو: ٱلْعَٰلَمِينَ، خَوْفٍ.",
+      "exampleArabic": "ٱلْعَٰلَمِينَ • ٱلرَّحِيمِ",
+      "sunnyColorHex": "#C62828",
+      "nightColorHex": "#FF7A7A"
+    },
+    {
+      "code": "madd_tabii",
+      "paletteGroup": "madd",
+      "titleArabic": "المد الطبيعي (الأصلي)",
+      "harakatCount": "حركتان",
+      "accreditedDescription": "الألف الساكنة المفتوح ما قبلها، والواو الساكنة المضموم ما قبلها، والياء الساكنة المكسور ما قبلها دون همز أو سكون بعدها.",
+      "exampleArabic": "ٱلرَّحْمَٰنِ • كِتَٰبُ",
+      "sunnyColorHex": "#C62828",
+      "nightColorHex": "#FF7A7A"
+    },
+    {
+      "code": "ghunnah",
+      "paletteGroup": "ghunnah",
+      "titleArabic": "غنة النون والميم المشددتين",
+      "harakatCount": "حركتان",
+      "accreditedDescription": "صوت أغنّ لذيذ يخرج من الخيشوم يلازم النون المشددة (نّ) والميم المشددة (مّ) بمقدار حركتين.",
+      "exampleArabic": "إِنَّ • ٱلنَّاسِ • ثُمَّ",
+      "sunnyColorHex": "#15803D",
+      "nightColorHex": "#5CE68D"
+    },
+    {
+      "code": "iqlab",
+      "paletteGroup": "iqlab",
+      "titleArabic": "الإقلاب",
+      "harakatCount": "حركتان",
+      "accreditedDescription": "قلب النون الساكنة أو التنوين ميمًا مخفاةً مع بقاء الغنة بمقدار حركتين إذا جاء بعدهما حرف الباء فقط.",
+      "exampleArabic": "أَنۢبِـُٔونِى • صُمٌّۢ بُكْمٌ",
+      "sunnyColorHex": "#EA580C",
+      "nightColorHex": "#FFA94D"
+    },
+    {
+      "code": "idgham_ghunnah",
+      "paletteGroup": "ghunnah",
+      "titleArabic": "الإدغام بغنة (ينمو)",
+      "harakatCount": "حركتان",
+      "accreditedDescription": "إدخال النون الساكنة أو التنوين في أحد أحرف (ي، ن، م، و) في كلمتين مع بقاء الغنة الظاهرة حركتين.",
+      "exampleArabic": "مَن يَعْمَلْ • مِنْ وَلِيٍّ • لَهَبٍۢ وَتَبَّ",
+      "sunnyColorHex": "#15803D",
+      "nightColorHex": "#5CE68D"
+    },
+    {
+      "code": "idgham_no_ghunnah",
+      "paletteGroup": "idgham",
+      "titleArabic": "الإدغام بغير غنة (اللام والراء)",
+      "harakatCount": "إدغام كامل بلا غنة",
+      "accreditedDescription": "إدغام النون الساكنة أو التنوين إدغامًا كاملًا في اللام أو الراء من غير غنة.",
+      "exampleArabic": "هُدًۭى لِّلْمُتَّقِينَ • مِن رَّبِّهِمْ",
+      "sunnyColorHex": "#7E22CE",
+      "nightColorHex": "#C792EA"
+    },
+    {
+      "code": "ikhfa",
+      "paletteGroup": "idgham",
+      "titleArabic": "الإخفاء الحقيقي",
+      "harakatCount": "حركتان",
+      "accreditedDescription": "النطق بالنون الساكنة أو التنوين بحالة وسط بين الإظهار والإدغام مع بقاء الغنة حركتين عند الحروف الخمسة عشر.",
+      "exampleArabic": "أَنزَلْنَٰهُ • ٱلْإِنسَٰنَ",
+      "sunnyColorHex": "#7E22CE",
+      "nightColorHex": "#C792EA"
+    },
+    {
+      "code": "meem_ikhfa",
+      "paletteGroup": "idgham",
+      "titleArabic": "الإخفاء الشفوي للميم الساكنة",
+      "harakatCount": "حركتان",
+      "accreditedDescription": "إخفاء الميم الساكنة بغنة بمقدار حركتين إذا وقع بعدها حرف الباء في كلمة تالية.",
+      "exampleArabic": "رَبَّهُم بِذَٰلِكَ",
+      "sunnyColorHex": "#7E22CE",
+      "nightColorHex": "#C792EA"
+    },
+    {
+      "code": "meem_idgham",
+      "paletteGroup": "ghunnah",
+      "titleArabic": "إدغام المثلين الصغير (الميم)",
+      "harakatCount": "حركتان",
+      "accreditedDescription": "إدغام الميم الساكنة في ميم متحركة مثلها فتصيران ميمًا واحدة مشددة مع غنة حركتين.",
+      "exampleArabic": "عَلَيْهِم مِّن",
+      "sunnyColorHex": "#15803D",
+      "nightColorHex": "#5CE68D"
+    },
+    {
+      "code": "izhar_halqi",
+      "paletteGroup": "silent",
+      "titleArabic": "الإظهار الحلقي والمطلق",
+      "harakatCount": "بلا غنة زائدة",
+      "accreditedDescription": "إخراج النون الساكنة والتنوين من مخرجهما بوضوح تام دون زيادة غنة قبل أحرف الحلق (ء، هـ، ع، ح، غ، خ) أو في الإظهار المطلق.",
+      "exampleArabic": "أَنْعَمْتَ • كُفُوًا أَحَدٌۢ",
+      "sunnyColorHex": "#64748B",
+      "nightColorHex": "#A8A699"
+    },
+    {
+      "code": "qalqalah_sughra",
+      "paletteGroup": "qalqalah",
+      "titleArabic": "القلقلة الصغرى",
+      "harakatCount": "نبرة خفيفة وسط التلاوة",
+      "accreditedDescription": "اهتزاز المخرج عند النطق بأحد حروف (ق، ط، ب، ج، د) الساكنة في وسط الكلمة أو حال الوصل.",
+      "exampleArabic": "أَبْصَٰرِهِمْ • خَلَقْنَا",
+      "sunnyColorHex": "#0284C7",
+      "nightColorHex": "#4CC9F0"
+    },
+    {
+      "code": "qalqalah_kubra",
+      "paletteGroup": "qalqalah",
+      "titleArabic": "القلقلة الكبرى عند الوقف",
+      "harakatCount": "نبرة واضحة عند الوقف",
+      "accreditedDescription": "اهتزاز واضح عند الوقف بالسكون على أحد حروف (ق، ط، ب، ج، د) آخر الكلمة، وتكون أشد عند الوقف على المشدد.",
+      "exampleArabic": "أَحَدٌ • لَمْ يَلِدْ • ٱلْفَلَقِ",
+      "sunnyColorHex": "#0284C7",
+      "nightColorHex": "#4CC9F0"
+    },
+    {
+      "code": "tafkheem",
+      "paletteGroup": "tafkheem",
+      "titleArabic": "التفخيم (الاستعلاء والراء ولفظ الجلالة)",
+      "harakatCount": "تسمين الصوت بالحرف",
+      "accreditedDescription": "امتلاء الفم بصدى الحرف في حروف (خص ضغط قظ)، والراء المفتوحة أو المضمومة وما تبعها، ولام لفظ الجلالة بعد الفتح أو الضم.",
+      "exampleArabic": "ٱلصِّرَٰطَ • قُلْ • خَلَقَ",
+      "sunnyColorHex": "#1D4ED8",
+      "nightColorHex": "#7BB3FF"
+    },
+    {
+      "code": "lam_shamsiyyah",
+      "paletteGroup": "silent",
+      "titleArabic": "اللام الشمسية المدغمة",
+      "harakatCount": "تُكتب ولا تُلفظ",
+      "accreditedDescription": "لام التعريف التي تُدغم في الحرف الشمسي المشدد بعدها فلا يُنطق بها في القراءة.",
+      "exampleArabic": "ٱلرَّحْمَٰنِ • ٱلشَّمْسُ",
+      "sunnyColorHex": "#64748B",
+      "nightColorHex": "#A8A699"
+    },
+    {
+      "code": "silent_wasl",
+      "paletteGroup": "silent",
+      "titleArabic": "همزة الوصل والصفر المستدير والمستطيل",
+      "harakatCount": "ساقط في درج الكلام",
+      "accreditedDescription": "أحرف رسم مصحفي تسقط لفظًا في الوصل كهمزة الوصل (ٱ) والحرف المرسوم عليه الصفر المستدير (۟).",
+      "exampleArabic": "قَالُوا۟ • ٱلْحَمْدُ",
+      "sunnyColorHex": "#64748B",
+      "nightColorHex": "#A8A699"
+    }
+  ]
+}
